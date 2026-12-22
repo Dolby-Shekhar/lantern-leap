@@ -71,7 +71,7 @@ function draw(){
  if(lv===0&&state==='play'){x.fillStyle='#fffc';x.font='600 14px system-ui';x.textAlign='center';x.fillText(p.x<300?(touch?'Hold \u25b6 to run':'Hold \u2192 or D to run'):p.x<800?'Jump on beetles. Hold Jump to go higher.':p.x<1300?'Collect sparks and mind the gaps':'Reach the lantern!',Math.max(p.x+11,170),150);x.fillText('\u25c6 Needs the double jump (beat level 10)',208,84)}
  if(state==='play'&&p.x>(L[i3].w-9)*T&&foes.some(f=>f.hp)){x.fillStyle='#fff';x.font='600 14px system-ui';x.textAlign='center';x.fillText('Defeat the boss to use the lantern',cam+W/2,70)}
  for(const q of parts){x.globalAlpha=Math.max(q.l/30,0);rect(q.c,q.x-3,q.y-3,6,6,2)}
- drawFx();
+ drawShots();drawFx();
  x.restore();
  light(wi);
  for(let i=-1;i<(cfg.lo?-1:7);i++){const q=i*190-(cam*1.5)%190;dot(WW.g[2]+'f2',q,378,40);dot(WW.g[2]+'f2',q+50,372,30)}

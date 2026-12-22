@@ -1,7 +1,7 @@
 /* ================= level loading ================= */
 let lv=0,lives=3,score=0,state='start',p,solid,sparks,foes,cam,held=false,t=0;
 function load(){
- fade=1;seen=null;fxs=[];
+ fade=1;seen=null;fxs=[];shots=[];
  ghost=read(gk());
  const l=L[lv];solid=new Set;sparks=[];
  for(let i=0;i<3;i++)solid.add((5+i)+',4');gems=gm[lv]?[]:[{x:208,y:104}];
@@ -95,7 +95,7 @@ function step(){
   const fw=f.w||26,fh=f.h||20;
   if(f.fly){const o=f.x;f.x=f.bx+Math.sin(t/45)*90;f.v=f.x-o;f.y=218+Math.sin(t/14)*28}
   else if(f.hop){f.x=f.bx+Math.sin(t/30+f.bx)*40;f.v=Math.cos(t/30+f.bx);f.y=268-Math.abs(Math.sin(t/16+f.bx))*80}
-  else if(f.hp){f.x+=f.v;if(f.x<f.min)f.v=Math.abs(f.v);if(f.x>f.max)f.v=-Math.abs(f.v)}
+  else if(f.hp)bossAI(f);
   else{
   if(f.charge){ // spots the player, pauses as a warning, then rushes (still slower than the player)
    if(f.wait>0){if(--f.wait===0)f.run=60}
@@ -107,10 +107,11 @@ function step(){
   if(!at(front+f.v,f.y+24)||at(front+f.v,f.y+10))f.v*=-1;
   if(!f.wait)f.x+=f.v}
   if(p.x<f.x+fw&&p.x+p.w>f.x&&p.y<f.y+fh&&p.y+p.h>f.y){
-   if(p.vy>0&&p.y+p.h-p.vy<=f.y+12){if(!f.hp||--f.hp<1)(f.dead=true,addFx(0,f.x,f.y));else safe=50;beep(200,90);burst(f.x+fw/2,f.y+8,'#ff6b7a',16);shake=8;p.vy=-10;score+=50;stop=4;freeze=3;navigator.vibrate?.(25)}else if(safe<0)return die();
+   if(p.vy>0&&p.y+p.h-p.vy<=f.y+12){if(!f.hp||(!f.inv&&--f.hp<1))(f.dead=true,addFx(0,f.x,f.y));else if(f.hp){safe=50;f.inv=50}beep(200,90);burst(f.x+fw/2,f.y+8,'#ff6b7a',16);shake=8;p.vy=-10;score+=50;stop=4;freeze=3;navigator.vibrate?.(25)}else if(safe<0)return die();
   }
  }
  foes=foes.filter(f=>!f.dead);
+ if(stepShots())return die();
  const end=(L[lv].w-4)*T;
  if(p.x>end&&p.on&&!foes.some(f=>f.hp)){burst(p.x+11,p.y,'#ffd95a',30);earned=1+(got.size>=tot*.7)+!died;stars[lv]=Math.max(stars[lv]||0,earned);try{localStorage.setItem('lanternStars',JSON.stringify(stars))}catch(e){}
   const oldTime=times[lv];

@@ -30,6 +30,7 @@ Plain HTML, CSS and JavaScript, no build step, no tracking. Just open it and pla
 - **3 stars per level** — one for finishing, one for collecting 70% of sparks, one for finishing without dying
 - **Hidden diamond** in every level
 - **Bounce springs** from level 11 and **charging beetles** from level 21
+- **Boss attacks**: charge, ground slam with shockwaves and rock volleys, with an enraged phase and health bar
 - **Level-complete screen** with your time, best time, Next, Replay and Menu
 - **Protected leaderboard names**, tied to a random ID saved in your browser
 - **Progress summary** on the level grid: total stars, levels completed, percent complete

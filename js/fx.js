@@ -45,7 +45,7 @@ function banner(){
  if(state==='play'&&!paused)autoDetail();
  if(seen&&t-bossAt<110&&foes.includes(seen)){rect('#0a0820cc',0,70,W,48);x.fillStyle='#ffd95a';x.font='800 26px system-ui';x.textAlign='center';x.fillText(seen.w>40?'BEETLE KING':'BEETLE CAPTAIN',W/2,103)}
  if(fade>0){x.globalAlpha=fade;rect('#0f0c24',0,0,W,352);x.globalAlpha=1;fade-=.06}
- panel()}
+ bossBar();panel()}
 /* ---- music and ambience per world ---- */
 const SONGS=[[262,330,392,523,392,330,294,392],[220,262,330,440,330,262,247,330],[196,233,294,233,262,311,294,233],[523,392,440,330,349,440,392,294],[185,220,277,330,311,277,220,208]];
 function music(w){const step_=18-w*2;if(muted||t%step_)return;const n=beat++,s=SONGS[w];
