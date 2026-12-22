@@ -1,0 +1,12 @@
+const express=require('express'),cors=require('cors'),mongoose=require('mongoose');
+const Score=mongoose.model('Score',new mongoose.Schema({board:String,name:String,ms:Number}).index({board:1,ms:1}));
+const app=express();
+app.use(cors({origin:process.env.ORIGIN}),express.json({limit:'1kb'}));
+const ok=b=>typeof b==='string'&&/^(L\d{1,2}|\d{4}-\d\d-\d\d)$/.test(b);
+app.get('/scores/:board',async(q,r,next)=>{try{if(!ok(q.params.board))return r.sendStatus(400);
+ r.json(await Score.find({board:q.params.board},'name ms -_id').sort('ms').limit(5))}catch(e){next(e)}});
+app.post('/scores',async(q,r,next)=>{try{const{board,name,ms}=q.body||{};
+ if(!ok(board)||typeof name!=='string'||!name.trim()||!Number.isInteger(ms)||ms<3000)return r.sendStatus(400);
+ const n=name.trim().slice(0,16);
+ await Score.updateOne({board,name:n},{$min:{ms}},{upsert:true});r.sendStatus(204)}catch(e){next(e)}});
+mongoose.connect(process.env.MONGODB_URI).then(()=>app.listen(process.env.PORT||3000));

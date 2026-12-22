@@ -62,7 +62,7 @@ One HTML file, no dependencies, no build step, no tracking. Just open it and pla
 | Mute        | M             | 🔊 button                     | —                  |
 | Full screen | F             | ⛶ button                      | —                  |
 
-Tips: stomping beetles from above is safe (and scores points); touching them sideways costs a life. Hold Jump to jump higher. Crumble tiles break shortly after you step on them — keep moving.
+Tips: stomping beetles from above is safe (and scores points); touching them sideways costs a life. Hold Jump to jump higher. Crumble tiles break shortly after you step on them and return 3 seconds later.
 
 ---
 
