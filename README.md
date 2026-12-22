@@ -1,9 +1,9 @@
 # 🏮 Lantern Leap
 
 A free **50-level night-time platformer** that runs in any browser — desktop, tablet or phone.
-One HTML file, no dependencies, no build step, no tracking. Just open it and play.
+Plain HTML, CSS and JavaScript, no build step, no tracking. Just open it and play.
 
-**▶ [Play it now](https://dolbyshekhar.github.io/lantern-leap/)** _(or host it yourself — see [Deploy](#-deploy))_
+**▶ [Play it now](https://dolby-shekhar.github.io/lantern-leap/)** _(or host it yourself — see [Deploy](#-deploy))_
 
 ---
 
@@ -51,6 +51,19 @@ One HTML file, no dependencies, no build step, no tracking. Just open it and pla
 
 ---
 
+## 🆕 Challenges and leaderboard
+
+![Gameplay](docs/gameplay.gif)
+
+![Menu](docs/menu.png)
+
+- World mechanics: darkness (Crystal Caves), wind (Ember Ridge), ice (Frost Peaks), low gravity (Void Garden)
+- Daily challenge (new at 00:00 UTC) with a finish screen showing your time, rank and top 5
+- Ghost replay of your best run, and scarf colors unlocked by stars
+- Online leaderboard for each level and the daily
+
+---
+
 ## 🎮 Controls
 
 | Action      | Keyboard      | Touch                         | Gamepad            |
@@ -86,33 +99,21 @@ Optional: there's a `.codegpt-game.json` manifest for the [game-development skil
 
 ```
 lantern-leap/
-├─ index.html            # the entire game: markup, CSS and JS in one file
-├─ sw.js                 # service worker — offline cache (network-first)
-├─ manifest.webmanifest  # PWA manifest (installable, landscape, fullscreen)
-├─ icon.svg              # vector icon (favicon)
-├─ icon-180.png          # Apple touch icon
-├─ icon-192.png          # Android icon
-├─ icon-512.png          # Android/PWA icon (any + maskable)
-├─ .github/workflows/pages.yml  # deploys to GitHub Pages on every push to main
-└─ .codegpt-game.json    # optional: game-dev skill launch manifest
+├─ index.html            # markup; loads the styles and scripts
+├─ css/style.css         # all styles
+├─ js/setup.js           # canvas, resize, focus handling
+├─ js/levels.js          # hand-made levels, generator, difficulty, bosses
+├─ js/menu.js            # saved data, settings, level grid
+├─ js/leaderboard.js     # ghost replay, leaderboard, daily finish screen
+├─ js/game.js            # level loading, audio, physics
+├─ js/draw.js            # rendering
+├─ js/main.js            # input, main loop, startup
+├─ sw.js                 # offline cache (network-first)
+├─ server/               # leaderboard API
+└─ manifest.webmanifest, icons, docs/
 ```
 
-No build step, no dependencies, no external assets — every graphic is drawn with canvas, every sound is synthesized with Web Audio.
-
-### How the code is organized (`index.html`)
-
-| Section                | Contents                                                                     |
-| ---------------------- | ---------------------------------------------------------------------------- |
-| Setup                  | Canvas, resize/DPR handling, sprite cache, focus/blur pause                  |
-| Level data             | 6 hand-made levels + the seeded generator for 7–50, boss assignment          |
-| State & persistence    | Score, lives, stars, diamonds, settings (all in `localStorage`)              |
-| World themes           | Per-world sky/ground/grass colors                                            |
-| Menu & settings wiring | Level grid, progress summary, settings inputs                                |
-| Level loading          | Builds the tile map, sparks, movers, crumble tiles, foes, spawn point        |
-| Audio                  | Oscillator beeps for jump, collect, stomp, death + world-flavored music loop |
-| Game step              | Physics, collisions, combos, checkpoint, enemies, boss, level end            |
-| Drawing                | Parallax sky, aurora, tiles, entities, particles, HUD, overlays              |
-| Input & loop           | Keyboard, touch pointers, gamepad polling, fixed-timestep loop               |
+No build step. The scripts are plain (not modules) and share variables, so keep their order in `index.html`. Add any new file to the list in `sw.js`.
 
 ### Level data format
 
@@ -157,6 +158,18 @@ Returning players get updates automatically: the service worker fetches network-
 ### Anywhere else
 
 The folder is a plain static site — Netlify (drag and drop), Vercel, Cloudflare Pages or itch.io (zip it as an HTML5 upload) all work with zero configuration.
+
+---
+
+## 🏆 Leaderboard server
+
+```bash
+cd server
+npm install
+MONGODB_URI="your connection string" ORIGIN="http://localhost:8000" npm start
+```
+
+It listens on port 3000 (or `PORT`). `ORIGIN` is the site allowed to call it. Set `API` in `index.html` to the server URL. Submissions are limited to 10 per minute per IP. Times come from the browser, so they can be faked.
 
 ---
 
