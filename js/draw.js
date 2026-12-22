@@ -33,6 +33,7 @@ function draw(){
  x.lineTo(W+400,352);x.fill();
  for(const[sp,y,r,c]of[[.15,370,160,'#ffffff14'],[.35,390,120,'#00000030'],[.6,385,70,'#0000004d']])
   for(let i=-1;i<13;i++)dot(c,i*r*1.3-(cam*sp)%(r*1.3),y,r);
+ scenery(wi);
  x.save();
  if(shake>.5&&!cfg.rm){x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake)}
  x.translate(-cam,0);
@@ -52,7 +53,7 @@ function draw(){
  const gh=ghost&&ghost.g[perf/3|0];if(gh){x.globalAlpha=.35;rect('#fff',gh[0],gh[1],22,28,6);x.globalAlpha=1}
  for(const f of foes){if(f.x>cam+W+60||f.x<cam-120)continue;if(f.fly){const w=Math.sin(t/3)*8;rect('#cbb6ff',f.x-9,f.y+w/2,18,12,8);rect('#cbb6ff',f.x+17,f.y+w/2,18,12,8);rect('#7a5fc0',f.x+6,f.y,14,20,7);dot('#fff',f.x+13,f.y+7,3);continue}
   if(f.wait>0){x.fillStyle='#ffd95a';x.font='800 18px system-ui';x.textAlign='center';x.fillText('!',f.x+13,f.y-6)}
-  shade(f.x+(f.w||26)/2,f.y+(f.h||20),(f.w||26)/2);x.save();if(f.hp){x.translate(f.x,f.y);x.scale(f.w/26,f.w/26);x.translate(-f.x,-f.y);x.fillStyle='#fff';x.font='8px system-ui';x.fillText('\u2665'.repeat(f.hp),f.x+13,f.y-4)}
+  shade(f.x+(f.w||26)/2,f.y+(f.h||20),(f.w||26)/2);x.save();if(f.hp){x.translate(f.x,f.y);x.scale(f.w/26,f.w/26);x.translate(-f.x,-f.y);x.fillStyle='#fff';x.font='8px system-ui';x.fillText('\u2665'.repeat(f.hp),f.x+13,f.y-13)}
   const s=Math.sin(t/4)*3,d=f.v>0?1:-1,m=f.x+13;
   for(const o of[-8,0,8])rect('#140f2e',m+o-2+(o?s:-s),f.y+14,4,6,2);
   const bg=x.createLinearGradient(0,f.y,0,f.y+17);bg.addColorStop(0,f.hop?(cfg.cb?'#9fd0ff':'#b6f08a'):(cfg.cb?'#ffb000':'#ff7b8d'));bg.addColorStop(1,f.hop?(cfg.cb?'#1f5fa8':'#3c9a3a'):(cfg.cb?'#7a3b00':'#a82945'));rect(bg,f.x,f.y,26,17,[13,13,5,5]);rect('#ff8a96',f.x+6,f.y+3,9,4,2);rect('#a82945',m-1,f.y,2,15);
@@ -61,15 +62,19 @@ function draw(){
  glow(e+16,180,90+Math.sin(t/15)*10,'#ffd95a77');rect('#c9c3ee',e+13,194,6,94);rect('#8b83c4',e+4,162,24,6,3);rect('#ffd95a',e+5,168,22,28,7);rect('#fff6cc',e+11,174,10,16,5);
  const sq=squash*.3,w=p.w*(1+sq),h=p.h*(1-sq+(p.on?0:.08)),a=p.x+11-w/2,b=p.y+p.h-h,m=p.x+11,step=p.on&&Math.abs(p.vx)>.5?Math.sin(t/3)*4:0;
  glow(m,b+h/2,46,'#7fd8ff44');
+ x.save();x.translate(m,p.y+p.h);x.rotate(p.vx*(p.on?.03:.05));x.translate(-m,-p.y-p.h);
  x.strokeStyle=skin();x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(m,b+18);x.quadraticCurveTo(m-p.face*14,b+16+Math.sin(t/5)*4,m-p.face*24,b+20-p.vy);x.stroke();
  rect('#2b6c99',m-9+step,b+h-5,7,5,2);rect('#2b6c99',m+2-step,b+h-5,7,5,2);
  shade(m,p.y+p.h,13);const hg=x.createLinearGradient(a,b,a+w,b+h);hg.addColorStop(0,'#e6f9ff');hg.addColorStop(.5,'#7fd8ff');hg.addColorStop(1,'#2f78ad');rect(hg,a,b+5,w,h-8,10);rect('#ffffff55',a+w-4,b+8,2,h-14,1);rect('#c8f1ff',a+3,b+8,6,5,3);
  rect('#8af0c4',m-1,b-3,3,9);dot('#ffd95a',m+Math.sin(t/8)*2,b-4,4);
  for(const o of[1,9]){const ex=m+p.face*o-(p.face<0?0:1);if(t%150<6)rect('#140f2e',ex-3,b+14,6,2);else{dot('#fff',ex,b+14,4);dot('#140f2e',ex+p.face,b+15,2.2)}}
- if(lv===0&&state==='play'){x.fillStyle='#fffc';x.font='600 14px system-ui';x.textAlign='center';x.fillText('Run right to the lantern. Jump on beetles!',320,150);x.fillText('\u25c6 Needs the double jump (beat level 10)',208,84)}
+ x.restore();
+ if(lv===0&&state==='play'){x.fillStyle='#fffc';x.font='600 14px system-ui';x.textAlign='center';x.fillText(p.x<300?(touch?'Hold \u25b6 to run':'Hold \u2192 or D to run'):p.x<800?'Jump on beetles. Hold Jump to go higher.':p.x<1300?'Collect sparks and mind the gaps':'Reach the lantern!',Math.max(p.x+11,170),150);x.fillText('\u25c6 Needs the double jump (beat level 10)',208,84)}
  if(state==='play'&&p.x>(L[i3].w-9)*T&&foes.some(f=>f.hp)){x.fillStyle='#fff';x.font='600 14px system-ui';x.textAlign='center';x.fillText('Defeat the boss to use the lantern',cam+W/2,70)}
  for(const q of parts){x.globalAlpha=Math.max(q.l/30,0);rect(q.c,q.x-3,q.y-3,6,6,2)}
+ drawFx();
  x.restore();
+ light(wi);
  for(let i=-1;i<(cfg.lo?-1:7);i++){const q=i*190-(cam*1.5)%190;dot(WW.g[2]+'f2',q,378,40);dot(WW.g[2]+'f2',q+50,372,30)}
  if(!cfg.lo)x.drawImage(vg,0,0,W,352);
  x.textAlign='center';x.font='700 15px system-ui';
@@ -80,19 +85,4 @@ function draw(){
  // combo pop
  if(combo>=3){x.font='800 '+(14+Math.min(combo,12))+'px system-ui';x.fillStyle='#ffd95a';x.fillText('COMBO ×'+combo,p.x+11,Math.max(p.y-26,30))}
  rect('#ffd95a',0,0,W*Math.min(p.x/((L[i3].w-4)*T),1),4);
- if(state!=='play'){
-  rect('#0a0820b3',0,0,W,352);x.save();x.translate((W-640)/2,0);rect('#241f52ee',150,95,340,160,20);glow(320,120,150,'#ffd95a33');
-  x.fillStyle='#ffe680';x.font='800 34px system-ui';
-  x.fillText({start:'Lantern Leap',next:'Lantern lit!',over:'Out of lives',win:'You beat the Beetle King!'}[state],320,155);
-  x.font='14px system-ui';x.fillStyle='#cbb6ff';x.fillText('World '+(Math.floor(i3/10)+1)+': '+WW.n+(stars[9]?'  \u2022  Double jump unlocked':''),320,118);
-  x.fillStyle='#fff';x.font='18px system-ui';x.fillText('Score '+score+'   Best '+Math.max(best,score),320,188);
-  if(state==='next'||state==='win'){x.fillStyle='#ffd95a';x.fillText(starText(earned),320,208);x.fillStyle='#fff'}
-  x.globalAlpha=.6+.4*Math.sin(t/12);x.fillText('Press Jump to '+(state==='next'?'continue':'play'),320,228);x.globalAlpha=1;x.restore();
- }
- if(paused){rect('#0a0820b3',0,0,W,352);x.save();x.translate((W-640)/2,0);
-  rect('#241f52ee',170,110,300,130,20);glow(320,175,160,'#ffd95a33');
-  x.fillStyle='#ffe680';x.font='800 30px system-ui';x.fillText('Paused',320,150);
-  x.font='600 14px system-ui';x.fillStyle='#cbb6ff';x.fillText('Score '+score+'   Best '+Math.max(best,score),320,178);
-  x.fillText((i3===50?'Daily':'Level '+(i3+1))+' • '+WW.n+['',' (dark)',' (wind)',' (ice)',' (low gravity)'][wi],320,198);
-  x.font='14px system-ui';x.globalAlpha=.6+.4*Math.sin(t/12);x.fillStyle='#fff';x.fillText(touch?'Tap the screen to resume':'Press P or click to resume',320,222);x.globalAlpha=1;x.restore()}
-}
+ banner()}

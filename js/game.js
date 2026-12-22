@@ -1,6 +1,7 @@
 /* ================= level loading ================= */
 let lv=0,lives=3,score=0,state='start',p,solid,sparks,foes,cam,held=false,t=0;
 function load(){
+ fade=1;seen=null;fxs=[];
  ghost=read(gk());
  const l=L[lv];solid=new Set;sparks=[];
  for(let i=0;i<3;i++)solid.add((5+i)+',4');gems=gm[lv]?[]:[{x:208,y:104}];
@@ -37,7 +38,7 @@ for(const ev of['keydown','pointerdown','pointerup'])addEventListener(ev,wake,tr
 let doneAt=0,doneBox=null;
 function advance(){if(state!=='next'){if(state==='win')lv=0;lives=cfg.easy?6:3;score=0}fresh();load();perf=0;combo=0;paused=false;state='play'}
 function hideDone(){if(doneBox){doneBox.remove();doneBox=null}}
-function complete(level,frames,old){hideDone();doneAt=performance.now();
+function complete(level,frames,old){hideDone();fanfare();doneAt=performance.now();
  const time=f=>(f/60).toFixed(1)+'s',o=doneBox=document.createElement('div');o.id='done';
  const add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;o.append(e);return e};
  add('h2','Level '+(level+1)+' complete');add('p',starText(earned)).className='stars';
@@ -49,7 +50,7 @@ function complete(level,frames,old){hideDone();doneAt=performance.now();
  button('Menu',()=>home.click());
  document.getElementById('game').append(o)}
 /* ================= game step ================= */
-function die(){died=true;stop=10;navigator.vibrate?.(80);beep(300,60);shake=18;burst(p.x+11,Math.min(p.y,330),'#7fd8ff',24);freeze=6;combo=0;if(--lives<1){state='over';saveBest()}else{const s=score;load();score=s}}
+function die(){addFx(1,p.x,Math.min(p.y,320));died=true;stop=10;navigator.vibrate?.(80);beep(300,60);shake=18;burst(p.x+11,Math.min(p.y,330),'#7fd8ff',24);freeze=6;combo=0;if(--lives<1){state='over';saveBest()}else{const s=score;load();score=s}}
 function step(){
  if(paused){held=keys.j;return}
  if(stop>0){stop--;return}
@@ -58,7 +59,7 @@ function step(){
  for(const q of parts){q.x+=q.vx;q.y+=q.vy;q.vy+=.2;q.l--}
  parts=parts.filter(q=>q.l>0).slice(-120);
  const W5=wi0();
- if(!muted&&t%(18-W5*2)===0){const m=[1,1.122,.841,1.335,.749][W5];beep(tune[beat++%16]*m,tune[(beat-1)%16]*m,.025,'triangle')}
+ music(W5);
  for(const m of movers){m.x+=m.v;if(m.x<m.min||m.x>m.max)m.v*=-1}
  for(const[k,v]of crumb){if(v>0)crumb.set(k,v-1);else if(v===0){solid.delete(k);crumb.delete(k);gone.set(k,180)}}
  for(const[k,v]of gone){const[c,r]=k.split(',').map(Number);
@@ -106,7 +107,7 @@ function step(){
   if(!at(front+f.v,f.y+24)||at(front+f.v,f.y+10))f.v*=-1;
   if(!f.wait)f.x+=f.v}
   if(p.x<f.x+fw&&p.x+p.w>f.x&&p.y<f.y+fh&&p.y+p.h>f.y){
-   if(p.vy>0&&p.y+p.h-p.vy<=f.y+12){if(!f.hp||--f.hp<1)f.dead=true;else safe=50;beep(200,90);burst(f.x+fw/2,f.y+8,'#ff6b7a',16);shake=8;p.vy=-10;score+=50;stop=4;freeze=3;navigator.vibrate?.(25)}else if(safe<0)return die();
+   if(p.vy>0&&p.y+p.h-p.vy<=f.y+12){if(!f.hp||--f.hp<1)(f.dead=true,addFx(0,f.x,f.y));else safe=50;beep(200,90);burst(f.x+fw/2,f.y+8,'#ff6b7a',16);shake=8;p.vy=-10;score+=50;stop=4;freeze=3;navigator.vibrate?.(25)}else if(safe<0)return die();
   }
  }
  foes=foes.filter(f=>!f.dead);

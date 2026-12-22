@@ -44,6 +44,7 @@ function menu(){
   const wi2=Math.floor(i/10)%5;
   b.style.cssText='padding:10px 0;font-size:.95rem;line-height:1.2;touch-action:manipulation;background:linear-gradient(160deg,'+WD[wi2].g[1]+','+WD[wi2].g[0]+');animation-delay:'+i*14+'ms';
   b.disabled=!stars[i]&&i!==next();if(b.disabled)b.style.opacity=.35;
+  b.style.borderRadius='45%';b.style.minHeight='68px';b.style.marginTop=[0,16,26,16,0][i%5]+'px';
   b.title=NAMES[wi2]+' \u2014 level '+(i+1);
   b.innerHTML=(i+1)+'<br><small>'+(b.disabled?'\ud83d\udd12':starText(stars[i]||0)+(gm[i]?' \u25c6':'')+(times[i]?'<br>'+(times[i]/60).toFixed(1)+'s':''))+'</small>';
   b.onclick=()=>{immerse();lv=i;fresh();lives=cfg.easy?6:3;score=0;perf=0;paused=false;load();state='play';b.blur();scrollTo(0,0);document.body.classList.add('playing');resize()};
