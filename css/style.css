@@ -119,3 +119,27 @@ details label{display:inline-block;padding:6px 4px}
 #done .stars{animation:pop .5s .15s both;text-shadow:0 0 22px #ffd95a88}
 @media(max-width:520px){main{padding:10px}#go{gap:10px}#go button{font-size:1.1rem}}
 #grid button{justify-self:center;width:100%;max-width:76px;border-radius:24px!important}
+/* ---------- 3D and glass ---------- */
+#menu button,.screen button,#done button{position:relative;overflow:hidden;transition:transform .15s ease-out,filter .15s,box-shadow .15s;will-change:transform}
+#grid button{animation:pop .4s backwards}
+#menu button::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#ffffff55,transparent 60%);opacity:0;transition:opacity .2s}
+#menu button:not(:disabled):hover::after{opacity:1}
+.ripple{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff8;pointer-events:none;animation:ripple .5s forwards}
+@keyframes ripple{to{transform:scale(18);opacity:0}}
+.card{backdrop-filter:blur(14px);transition:transform .2s ease-out}
+#hero svg>*{transition:translate .25s ease-out}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 20% 30%,#6b45c955,transparent 30%),radial-gradient(circle at 80% 70%,#d9487c33,transparent 30%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(8%,-6%,0) scale(1.15)}}
+body.playing::before{display:none}
+#tabbar{display:none}
+@media(max-width:780px){
+ #menu{grid-template-areas:"go" "levels" "side";padding-bottom:84px}
+ #tabbar{display:flex;gap:6px;position:fixed;z-index:5;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:20px;background:#1b1650e6;backdrop-filter:blur(14px);box-shadow:0 10px 30px #000a}
+ #tabbar button{padding:12px 4px;font-size:.95rem;background:transparent;box-shadow:none}
+ #tabbar button.on{background:var(--gold);color:#241f52}
+ #menu:not([data-tab=levels]) #levels,#menu[data-tab=levels] #side,#menu:not([data-tab=levels]) #go{display:none}
+ #menu[data-tab=ranks] #side>:not(#lb),#menu[data-tab=opts] #lb{display:none}
+}
+@media(min-width:1200px){main{max-width:1140px}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+body.still::before{animation:none!important}
