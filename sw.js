@@ -1,4 +1,4 @@
-const C='lantern-v14',F=['./','index.html','css/style.css','js/setup.js','js/levels.js','js/menu.js','js/leaderboard.js','js/game.js','js/draw.js','js/main.js','manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png'];
+const C='lantern-v15',F=['./','index.html','css/style.css','js/setup.js','js/levels.js','js/menu.js','js/leaderboard.js','js/game.js','js/draw.js','js/main.js','manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 // Delete only this game's old caches: github.io sites of one user share an origin
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('lantern-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});

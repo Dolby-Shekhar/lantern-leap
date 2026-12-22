@@ -26,6 +26,7 @@ $('pz').onclick=()=>{pause();$('pz').blur()};
 function loop(n){requestAnimationFrame(loop);acc+=Math.min(n-last,100);last=n;const gp=(navigator.getGamepads?.()||[]).find(g=>g);if(gp){const st=!!gp.buttons[9]?.pressed;if(st&&!pv.st)pause();pv.st=st;const v={l:gp.axes[0]<-.4||!!gp.buttons[14]?.pressed,r:gp.axes[0]>.4||!!gp.buttons[15]?.pressed,j:!!(gp.buttons[0]?.pressed||gp.buttons[1]?.pressed)};for(const k in v)if(v[k]!==pv[k]){keys[k]=v[k];pv[k]=v[k]}}
  if(touch&&innerHeight>innerWidth&&state==='play')paused=true;
  while(acc>16.6){prev={p,x:p.x,y:p.y,cam};step();acc-=16.6}
+ if(state!=='next'&&state!=='win')hideDone();
  if(state==='start'){document.body.classList.remove('playing');return} // canvas is hidden on the menu
  const now={x:p.x,y:p.y,cam},a=acc/16.6;
  if(prev&&prev.p===p&&!paused&&state==='play'){p.x=prev.x+(now.x-prev.x)*a;p.y=prev.y+(now.y-prev.y)*a;cam=prev.cam+(now.cam-prev.cam)*a}

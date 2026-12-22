@@ -81,6 +81,10 @@ body.playing .keys{display:none}
 #game .touch button.on{background:#ffffff70;transform:scale(.94)}
 @media(orientation:portrait) and (pointer:coarse){body.playing #rot{display:flex;position:fixed;inset:0;z-index:2;background:#0f0c24;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px}#rot button{flex:none}}
 @media(pointer:fine){#game .touch button{width:64px;height:64px;opacity:.6;cursor:pointer}#game #act button{width:76px;height:76px}#game .touch button:hover,#game .touch button.on{opacity:1}#bar button{cursor:pointer}body.playing #c{cursor:pointer}}
+/* ---------- level complete ---------- */
+#done{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;background:#0f0c24;text-align:center}
+#done h2,#done p{margin:0}#done .stars{font-size:2.4rem;color:#ffd95a}
+#done div{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;justify-content:center}#done button{flex:none;padding:12px 20px;touch-action:manipulation}
 /* ---------- helpers ---------- */
 #safe{position:fixed;visibility:hidden;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
 #rot{display:none}

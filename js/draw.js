@@ -47,9 +47,11 @@ function draw(){
  for(const s of sparks){if(s.x<cam-20||s.x>cam+W+20)continue;const y=s.y+Math.sin(t/12+s.x)*3,w=Math.abs(Math.cos(t/15+s.x))*5+2;x.drawImage(spr,s.x-18,y-18);rect('#ffe680',s.x-w,y-7,w*2,14,w)}
  for(const[k,v]of crumb){const[c,r]=k.split(',').map(Number);rect(v<0?'#c98a4b':'#ff8a5c',c*T+1+(v>0?Math.sin(t)*2:0),r*T,30,14,3)}
  for(const[k,v]of gone){const[c,r]=k.split(',').map(Number);if(v<60&&v%12<6&&!cfg.rm)continue;x.strokeStyle='#c98a4b66';x.strokeRect(c*T+1.5,r*T+.5,29,13)}
+ for(const s of springs){rect('#8b83c4',s+9,282,14,6);rect('#8af0c4',s+3,277,26,6,3)}
  for(const m of movers){rect('#ffd95a',m.x,288,64,14,6);rect('#c69a1f',m.x+6,296,52,3)}
  const gh=ghost&&ghost.g[perf/3|0];if(gh){x.globalAlpha=.35;rect('#fff',gh[0],gh[1],22,28,6);x.globalAlpha=1}
  for(const f of foes){if(f.x>cam+W+60||f.x<cam-120)continue;if(f.fly){const w=Math.sin(t/3)*8;rect('#cbb6ff',f.x-9,f.y+w/2,18,12,8);rect('#cbb6ff',f.x+17,f.y+w/2,18,12,8);rect('#7a5fc0',f.x+6,f.y,14,20,7);dot('#fff',f.x+13,f.y+7,3);continue}
+  if(f.wait>0){x.fillStyle='#ffd95a';x.font='800 18px system-ui';x.textAlign='center';x.fillText('!',f.x+13,f.y-6)}
   shade(f.x+(f.w||26)/2,f.y+(f.h||20),(f.w||26)/2);x.save();if(f.hp){x.translate(f.x,f.y);x.scale(f.w/26,f.w/26);x.translate(-f.x,-f.y);x.fillStyle='#fff';x.font='8px system-ui';x.fillText('\u2665'.repeat(f.hp),f.x+13,f.y-4)}
   const s=Math.sin(t/4)*3,d=f.v>0?1:-1,m=f.x+13;
   for(const o of[-8,0,8])rect('#140f2e',m+o-2+(o?s:-s),f.y+14,4,6,2);
