@@ -1,8 +1,0 @@
-{
-  "name": "lantern-leap",
-  "engine": "generic",
-  "launch": { "cmd": "python", "args": ["-m", "http.server", "8123"] },
-  "log": { "stdout": true },
-  "sourceRoots": ["."],
-  "window": "Lantern Leap"
-}
