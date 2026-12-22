@@ -97,3 +97,25 @@ body.playing #game::after{content:"";position:fixed;inset:0;pointer-events:none;
 /* ---------- helpers ---------- */
 #safe{position:fixed;visibility:hidden;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
 #rot{display:none}
+/* ---------- polish ---------- */
+:root{--gold:#ffd95a;--line:#ffffff1f}
+#menu button,.screen button,#done button{font-family:Fredoka,system-ui,sans-serif;border-radius:14px}
+:focus-visible{outline:3px solid #8af0c4;outline-offset:3px}
+#hero{box-shadow:0 20px 50px -20px #000c,inset 0 0 0 1px var(--line)}
+.card{background:linear-gradient(#ffffff12,#ffffff08);box-shadow:0 14px 34px -18px #000c}
+#lb{border-width:1px;box-shadow:0 0 24px #ffd95a26}
+#prog{padding:8px 14px;border-radius:999px;background:#ffd95a1f;text-align:center}
+#grid h3{border-left:4px solid var(--gold);align-items:center}
+#grid button:disabled{filter:saturate(.35);box-shadow:inset 0 0 0 1px var(--line);cursor:default}
+#grid button:not(:disabled){box-shadow:0 5px 0 #0007,inset 0 0 0 2px #fff5}
+#grid small{font-size:.72rem;color:var(--gold)}
+#rule{margin:0;padding:12px 14px;border-radius:14px;background:#ffffff0a;font-size:.9rem;opacity:.85}
+details input[type=range],details input[type=checkbox]{accent-color:var(--gold);vertical-align:middle}
+details label{display:inline-block;padding:6px 4px}
+.screen,#done{background:radial-gradient(circle at 50% 40%,#2b2464f2,#0a0820f5);font-family:Fredoka,system-ui,sans-serif}
+.screen h2,#done h2{font-size:2rem;color:#ffe08a;text-shadow:0 4px 16px #0009}
+.screen button,#done button{min-width:120px}
+.screen button:first-child,#done button:first-child{background:var(--gold);color:#241f52;box-shadow:0 5px 0 #c69a1f}
+#done .stars{animation:pop .5s .15s both;text-shadow:0 0 22px #ffd95a88}
+@media(max-width:520px){main{padding:10px}#go{gap:10px}#go button{font-size:1.1rem}}
+#grid button{justify-self:center;width:100%;max-width:76px;border-radius:24px!important}
