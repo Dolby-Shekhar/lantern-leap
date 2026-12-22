@@ -1,10 +1,9 @@
 /* ================= drawing ================= */
 function rect(c,a,b,w,h,r=0){x.fillStyle=c;x.beginPath();x.roundRect(a,b,w,h,r);x.fill()}
 function dot(c,a,b,r){x.fillStyle=c;x.beginPath();x.arc(a,b,r,0,7);x.fill()}
-function glow(a,b,r,c){const g=x.createRadialGradient(a,b,0,a,b,r);g.addColorStop(0,c);g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(a-r,b-r,r*2,r*2)}
+const glows={};
+function glow(a,b,r,c){let s=glows[c];if(!s){s=glows[c]=document.createElement('canvas');s.width=s.height=128;const q=s.getContext('2d'),g=q.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,c);g.addColorStop(1,'transparent');q.fillStyle=g;q.fillRect(0,0,128,128)}x.drawImage(s,a-r,b-r,r*2,r*2)}
 let parts=[],shake=0,squash=0,ds=0,freeze=0;
-const vg=document.createElement('canvas');vg.width=640;vg.height=352;
-{const s=vg.getContext('2d'),g=s.createRadialGradient(320,176,110,320,176,420);g.addColorStop(0,'transparent');g.addColorStop(.75,'#05030f77');g.addColorStop(1,'#05030fe6');s.fillStyle=g;s.fillRect(0,0,640,352)}
 // drifting aurora band, one hue per world
 const aur=[];for(let i=0;i<26;i++)aur.push({x:i*38,y:60+((i*97)%90),r:26+((i*53)%34),c:i%3});
 const AURORA=[['#7fd8ff22','#8af0c422','#ffd95a22'],['#58c6d822','#a8f0ff22','#7fd8ff22'],['#ffc16b22','#ff8fa822','#d9823b22'],['#c9dcff22','#8af0c422','#7fd8ff22'],['#ff9ad822','#c64f9a22','#7fd8ff22']];
@@ -76,7 +75,6 @@ function draw(){
  x.restore();
  light(wi);
  for(let i=-1;i<(cfg.lo?-1:7);i++){const q=i*190-(cam*1.5)%190;dot(WW.g[2]+'f2',q,378,40);dot(WW.g[2]+'f2',q+50,372,30)}
- if(!cfg.lo)x.drawImage(vg,0,0,W,352);
  x.textAlign='center';x.font='700 15px system-ui';
  if(wi===1){const g=x.createRadialGradient(p.x+11-cam,p.y+14,70,p.x+11-cam,p.y+14,260);g.addColorStop(0,'transparent');g.addColorStop(1,'#02010ae6');x.fillStyle=g;x.fillRect(0,0,W,352)}
  if(wi===2&&t%360<150)for(let j=0;j<12;j++)rect('#ffffff55',W-(t*7+j*97)%W,30+j*26,26,2);

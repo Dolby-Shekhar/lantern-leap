@@ -5,7 +5,7 @@ let W=640,SL=0,SR=0;
 const touch=matchMedia('(pointer:coarse)').matches;
 function resize(){const h=innerHeight||352;
  W=Math.round(Math.max(480,Math.min(860,352*innerWidth/h)));
- const K=cfg.lo?1:Math.max(1,Math.min((devicePixelRatio||1)*h/352,3,Math.sqrt(2e6/(W*352))));
+ const K=cfg.lo?1:Math.max(1,Math.min((devicePixelRatio||1)*h/352,3,Math.sqrt(1.2e6/(W*352))));
  const c=getComputedStyle(document.getElementById('safe'));SL=parseFloat(c.paddingLeft)*352/h||0;SR=parseFloat(c.paddingRight)*352/h||0;
  x.canvas.width=W*K;x.canvas.height=352*K;x.setTransform(K,0,0,K,0,0);skies.length=0}
 let stop=0,prev;

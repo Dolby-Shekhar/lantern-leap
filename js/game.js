@@ -50,7 +50,7 @@ function complete(level,frames,old){hideDone();fanfare();doneAt=performance.now(
  button('Menu',()=>home.click());
  document.getElementById('game').append(o)}
 /* ================= game step ================= */
-function die(){addFx(1,p.x,Math.min(p.y,320));died=true;stop=10;navigator.vibrate?.(80);beep(300,60);shake=18;burst(p.x+11,Math.min(p.y,330),'#7fd8ff',24);freeze=6;combo=0;if(--lives<1){state='over';saveBest()}else{const s=score;load();score=s}}
+function die(){const sx=p.x-cam,sy=Math.min(p.y,320);died=true;stop=10;navigator.vibrate?.(80);beep(300,60);shake=18;burst(p.x+11,Math.min(p.y,330),'#7fd8ff',24);freeze=6;combo=0;if(--lives<1){state='over';saveBest()}else{const s=score;load();score=s}addFx(1,cam+sx,sy)}
 function step(){
  if(paused){held=keys.j;return}
  if(stop>0){stop--;return}
