@@ -50,6 +50,12 @@ Plain HTML, CSS and JavaScript, no build step, no tracking. Just open it and pla
 | Touch button size           | Scales the on-screen controls                                            |
 
 - Full keyboard, **touch** and **gamepad** support
+- **Lantern flash:** 12 sparks fill the meter; flash (E or ✺) lights the dark and stuns nearby enemies
+- **Stomp chains**, **wall slide and jump** from level 21 and **air dash** (Shift, K or ») from level 31
+- A boss taken to half health stays there on retry, and game over can continue from the checkpoint
+- Times set with Touch assist or Easy mode are marked on the leaderboard
+- On touch screens the left half of the screen moves and the right half jumps
+- **Touch assist** (on by default on phones): slower enemies and bosses, 5 lives and more forgiving timing
 - Auto-pauses when the tab loses focus
 - Works offline as an **installable PWA**
 

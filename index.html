@@ -23,10 +23,11 @@
 <canvas id="c" width="640" height="352" aria-label="Platform game"></canvas>
 <div class="pad touch" id="move"><button data-k="l" aria-label="Left">◀</button><button data-k="r" aria-label="Right">▶</button></div>
 <div class="pad touch" id="act"><button data-k="j">Jump</button></div>
+<div class="pad touch" id="skills"><button id="dash" data-k="x" aria-label="Air dash" title="Air dash (Shift)" hidden>»</button><button id="flash" data-k="f" aria-label="Lantern flash" title="Lantern flash (E)" hidden>✺</button></div>
 <div class="pad" id="bar"><button id="pz" aria-label="Pause" title="Pause (P)">⏸</button><button id="retry" aria-label="Retry level" title="Retry (R)">↻</button><button id="mute" title="Sound (M)">🔊</button><button id="fs" aria-label="Full screen" title="Full screen (F)">⛶</button><button id="home" aria-label="Levels" title="Levels">☰</button></div>
 <div id="rot"><p>Turn your phone sideways to play.</p><button onclick="home.click()">Back to levels</button></div>
 <div id="safe"></div>
-<p class="keys">Arrows or A/D move, Space jumps, P pauses, M mutes, F toggles full screen.</p>
+<p class="keys">Arrows or A/D move, Space jumps, Shift dashes, E flashes the lantern, P pauses, M mutes, F toggles full screen.</p>
 </div>
 <div id="menu">
 <div id="go"><button id="play">▶ Play</button><button id="daily">Daily challenge<small>New level every day</small></button></div>
@@ -37,7 +38,7 @@
 <p id="rule">Stars: one for finishing, one for collecting 70% of sparks, one for not losing a life.</p>
 <details style="margin:10px 0;text-align:left"><summary style="cursor:pointer;padding:6px">Settings</summary>
 <label>Music <input id="mv" type="range" min="0" max="1" step=".05"></label> <label>Effects <input id="sv" type="range" min="0" max="1" step=".05"></label><br>
-<label><input id="rm" type="checkbox"> Reduced motion</label> <label><input id="easy" type="checkbox"> Easy mode (6 lives)</label><br>
+<label><input id="rm" type="checkbox"> Reduced motion</label> <label><input id="easy" type="checkbox"> Easy mode (6 lives)</label> <label id="assistRow"><input id="assist" type="checkbox"> Touch assist (slower enemies, 5 lives)</label><br>
 <label><input id="lo" type="checkbox"> Low-detail graphics (faster on old phones)</label> <label><input id="cb" type="checkbox"> Colorblind-friendly hazards</label><br>
 <label>Touch buttons <input id="ts" type="range" min="1" max="1.8" step=".1"></label>
 <button id="reset" style="padding:8px;margin-top:8px;display:block">Reset progress</button></details>

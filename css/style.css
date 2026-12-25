@@ -94,6 +94,11 @@ body.playing .keys{display:none}
 /* vignette in CSS so the canvas does not repaint it every frame */
 body.playing #game::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(transparent 45%,#05030faa)}
 #game .pad{z-index:1}
+#game .touch button{transition:none}
+#skills{right:calc(22px + env(safe-area-inset-right,0px));bottom:calc(26px + 88px*var(--ts,1) + env(safe-area-inset-bottom,0px))}
+#game #skills button{width:calc(56px*var(--ts,1));height:calc(56px*var(--ts,1))}
+#game #flash{background:#ffd95acc;color:#241f52}
+@media(pointer:fine){#assistRow{display:none}}
 /* ---------- helpers ---------- */
 #safe{position:fixed;visibility:hidden;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
 #rot{display:none}

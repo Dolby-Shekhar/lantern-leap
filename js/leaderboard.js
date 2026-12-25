@@ -8,9 +8,10 @@ function read(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return 
 const secs=ms=>(ms/1000).toFixed(1)+'s';
 const api=(path,opt)=>fetch(API+path,{...opt,signal:AbortSignal.timeout(70000)}).then(r=>{if(!r.ok)throw Error(r.status);return r.status===204?null:r.json()});
 const FAIL='Leaderboard unavailable. Check your connection and try again later.';
-const list=a=>a.map((s,i)=>(i+1)+'. '+s.name+'  '+secs(s.ms)).join('\n')||'No times yet';
+const tag=s=>s.assist?' (assist)':'';
+const list=a=>a.map((s,i)=>(i+1)+'. '+s.name+tag(s)+'  '+secs(s.ms)).join('\n')||'No times yet';
 function rows(a){const o=document.createElement('ol'),me=(localStorage.getItem('lanternName')||'').trim();
- a.forEach((s,i)=>{const li=document.createElement('li'),b=document.createElement('b');li.textContent=(['🥇','🥈','🥉'][i]||i+1+'.')+' '+s.name;b.textContent=secs(s.ms);li.append(b);if(s.name===me)li.className='me';o.append(li)});
+ a.forEach((s,i)=>{const li=document.createElement('li'),b=document.createElement('b');li.textContent=(['🥇','🥈','🥉'][i]||i+1+'.')+' '+s.name+tag(s);b.textContent=secs(s.ms);li.append(b);if(s.name===me)li.className='me';o.append(li)});
  if(!a.length)o.textContent='No times yet. Finish this level to take first place.';return o}
 // random private ID so nobody else can post under this player's name
 function playerId(){let id=localStorage.getItem('lanternId');if(!id){id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('lanternId',id)}return id}
@@ -19,7 +20,7 @@ let seq=0;
 function finish(){const id=lv===50?day:'L'+(lv+1),ms=Math.round(perf*1000/60);
  if(!ghost||perf<ghost.t)try{localStorage.setItem(gk(),JSON.stringify({t:perf,g:rec.slice(0,perf/3|0)}))}catch(e){}
  const name=(localStorage.getItem('lanternName')||'').trim();
- const sent=API&&name?api('/scores',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({board:id,name,ms,pid:playerId()})}):Promise.resolve();
+ const sent=API&&name?api('/scores',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({board:id,name,ms,pid:playerId(),assist:helped})}):Promise.resolve();
  if(lv===50)result(id,ms,name,sent);
  show(id,sent)}
 function show(id,sent=Promise.resolve()){if(!API)return;const el=$('board'),n=++seq,daily=id===day;if(!daily){lastLevel=+id.slice(1);$('tlv').textContent='Level '+lastLevel}$('tday').className=daily?'on':'';$('tlv').className=daily?'':'on';el.textContent='Loading leaderboard\u2026 (the server can take a minute to wake)';

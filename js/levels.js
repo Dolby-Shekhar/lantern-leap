@@ -2,7 +2,7 @@
    Levels 1-6 are hand-made; 7-50 come from the generator below.
    Shape per level: w width, g pits [start,size], b blocks [col,row,length],
    e ground foes [col], s spikes [col], m movers [start,size], k crumble [start,size], f flies [col] */
-const DIF=()=>lv!==50&&stars[9]?1.25:1; // difficulty bonus once double jump is earned
+const DIF=()=>EZ()?.75:lv!==50&&stars[9]?1.25:1; // difficulty bonus once double jump is earned
 const L=[
  {w:60,g:[[16,2],[34,3]],b:[[9,6,4],[22,7,2],[28,6,4],[44,8,1],[45,7,1],[50,6,4]],e:[13,25,42]},
  {w:75,g:[[12,3],[26,3],[42,3],[58,3]],b:[[7,7,2],[18,6,4],[32,8,1],[33,7,1],[36,6,4],[48,6,3],[53,4,3],[64,7,2]],e:[21,31,39,50,67]},

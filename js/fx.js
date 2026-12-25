@@ -20,7 +20,7 @@ function scenery(w){if(cfg.lo)return;
 /* ---- lantern lighting: a dark layer with soft holes around light sources ---- */
 const dark=document.createElement('canvas'),hole=document.createElement('canvas');hole.width=hole.height=128;
 {const s=hole.getContext('2d'),g=s.createRadialGradient(64,64,8,64,64,64);g.addColorStop(0,'#000');g.addColorStop(1,'#0000');s.fillStyle=g;s.fillRect(0,0,128,128)}
-function light(w){if(cfg.lo||w===1)return; // caves already have their own darkness
+function light(w){if(cfg.lo||w===1||glowT>0)return; // caves already have their own darkness
  if(dark.width!==W>>1){dark.width=W>>1;dark.height=176}
  const d=dark.getContext('2d');d.globalCompositeOperation='copy';d.fillStyle='#05031488';d.fillRect(0,0,dark.width,176);d.globalCompositeOperation='destination-out';
  const lit=(a,b,r)=>{if(a>cam-r&&a<cam+W+r)d.drawImage(hole,(a-cam-r)/2,(b-r)/2,r,r)};
@@ -40,7 +40,7 @@ function drawFx(){
   if(seen!==f&&state==='play'&&f.x<cam+W-40){seen=f;bossAt=t;shake=14;beep(160,50,.12,'sawtooth')}}}
 let lastDraw=0,slow=0,frames=0;
 function autoDetail(){const n=performance.now(),gap=n-lastDraw;lastDraw=n;if(cfg.lo||gap>250)return;
- slow+=gap;if(++frames<120)return;if(slow/frames>30){cfg.lo=true;$('lo').checked=true;resize()}slow=frames=0}
+ slow+=gap;if(++frames<120)return;if(slow/frames>(touch?23:30)){cfg.lo=true;$('lo').checked=true;resize()}slow=frames=0}
 function banner(){
  if(state==='play'&&!paused)autoDetail();
  if(seen&&t-bossAt<110&&foes.includes(seen)){rect('#0a0820cc',0,70,W,48);x.fillStyle='#ffd95a';x.font='800 26px system-ui';x.textAlign='center';x.fillText(seen.w>40?'BEETLE KING':'BEETLE CAPTAIN',W/2,103)}
@@ -58,5 +58,5 @@ let box_=null,kind_='';
 function panel(){const k=paused&&state==='play'?'pause':state==='over'?'over':'';if(k===kind_)return;kind_=k;if(box_){box_.remove();box_=null}if(!k)return;
  const o=box_=document.createElement('div');o.className='screen';
  const h=document.createElement('h2');h.textContent=k==='pause'?'Paused':'Out of lives';const s=document.createElement('p');s.textContent=(lv===50?'Daily':'Level '+(lv+1))+'  •  Score '+score;const row=document.createElement('div');o.append(h,s,row);
- for(const[label,fn]of[k==='pause'?['Resume',()=>paused=false]:['Try again',advance],...(k==='pause'?[['Retry level',()=>$('retry').click()]]:[]),['Menu',()=>home.click()]]){const b=document.createElement('button');b.textContent=label;b.onclick=fn;row.append(b)}
+ for(const[label,fn]of[k==='pause'?['Resume',()=>paused=false]:[cp?'From checkpoint':'Try again',advance],...(k==='over'&&cp?[['Restart level',()=>{cp=0;advance();fresh();score=0;perf=0;load()}]]:[]),...(k==='pause'?[['Retry level',()=>$('retry').click()]]:[]),['Menu',()=>home.click()]]){const b=document.createElement('button');b.textContent=label;b.onclick=fn;row.append(b)}
  document.getElementById('game').append(o)}
